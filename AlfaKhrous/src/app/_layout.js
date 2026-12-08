@@ -18,6 +18,14 @@ export default function TabsLayout() {
           tabBarIcon: ({ color }) => <FontAwesome name="search" size={24} color={color} />,
         }}
       />
+      <Tabs.Screen
+        name="crous/[code]"
+        options={{
+          title: "Détails",
+          tabBarItemStyle: { display: "none" },
+          tabBarButton: () => null,
+        }}
+      />
     </Tabs>
   );
 }
