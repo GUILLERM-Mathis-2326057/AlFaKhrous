@@ -30,6 +30,9 @@ export default function Fiche() {
 
     const type = typeof crous.type === "object" ? crous.type?.libelle : crous.type;
     const zone = typeof crous.zone === "object" ? crous.zone?.libelle : crous.zone;
+    const horaires = Array.isArray(crous.horaires)
+        ? crous.horaires.join("\n")
+        : crous.horaires;
 
     return (
         <View style={styles.page}>
@@ -45,6 +48,9 @@ export default function Fiche() {
             <Text style={styles.info}>Type : {type}</Text>
             <Text style={styles.info}>Adresse : {crous.adresse}</Text>
             <Text style={styles.info}>Zone : {zone}</Text>
+            <Text style={styles.info}>
+                Horaires : {horaires || "Non renseignés"}
+            </Text>
         </View>
     );
 }
@@ -73,5 +79,6 @@ const styles = StyleSheet.create({
     info: {
         fontSize: 18,
         marginBottom: 6,
+        textAlign: "center",
     },
 });
