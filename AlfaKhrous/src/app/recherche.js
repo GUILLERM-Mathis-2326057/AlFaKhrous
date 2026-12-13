@@ -1,3 +1,4 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
@@ -12,10 +13,20 @@ export default function Recherche() {
   const [recherche, setRecherche] = useState("");
 
   function mettreEnFavori(code) {
+    let nouveaux;
     if (favoris.includes(code)) {
-      setFavoris(favoris.filter((c) => c !== code));
+      nouveaux = favoris.filter((c) => c !== code);
     } else {
-      setFavoris([...favoris, code]);
+      nouveaux = [...favoris, code];
+    }
+    setFavoris(nouveaux);
+    AsyncStorage.setItem("favoris", JSON.stringify(nouveaux));
+  }
+
+  async function chargerFavoris() {
+    const texte = await AsyncStorage.getItem("favoris");
+    if (texte !== null) {
+      setFavoris(JSON.parse(texte));
     }
   }
 
@@ -34,6 +45,7 @@ export default function Recherche() {
 
   useEffect(() => {
     charger();
+    chargerFavoris();
   }, []);
 
   if (crous === null) {
