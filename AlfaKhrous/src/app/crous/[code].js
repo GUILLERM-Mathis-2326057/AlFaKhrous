@@ -10,7 +10,7 @@ export default function Fiche() {
     async function charger() {
         const API = `https://api.croustillant.menu/v1/restaurants/${code}`;
         const reponse = await fetch(API, {
-            headers: { "User-Agent": "AlfaKhrous/1.0 (ton-email@exemple.fr)" },
+            headers: { "User-Agent": "AlfaKhrous/1.0 (https://github.com/GUILLERM-Mathis-2326057/AlFaKhrous)" },
         });
         const data = await reponse.json();
         setCrous(data.data);

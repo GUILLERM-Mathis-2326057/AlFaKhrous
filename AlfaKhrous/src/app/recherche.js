@@ -1,6 +1,15 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import {
+  ActivityIndicator,
+  FlatList,
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
 import CrousCard from "../components/CrousCard";
 
 const API = "https://api.croustillant.menu/v1/restaurants";
@@ -12,16 +21,29 @@ export default function Recherche() {
   const [recherche, setRecherche] = useState("");
 
   function mettreEnFavori(code) {
+    let nouveaux;
     if (favoris.includes(code)) {
-      setFavoris(favoris.filter((c) => c !== code));
+      nouveaux = favoris.filter((c) => c !== code);
     } else {
-      setFavoris([...favoris, code]);
+      nouveaux = [...favoris, code];
+    }
+    setFavoris(nouveaux);
+    AsyncStorage.setItem("favoris", JSON.stringify(nouveaux));
+  }
+
+  async function chargerFavoris() {
+    const texte = await AsyncStorage.getItem("favoris");
+    if (texte !== null) {
+      setFavoris(JSON.parse(texte));
     }
   }
 
   async function charger() {
     const reponse = await fetch(API, {
-      headers: { "User-Agent": "AlfaKhrous/1.0 (ton-email@exemple.fr)" },
+      headers: {
+        "User-Agent":
+          "AlfaKhrous/1.0 (https://github.com/GUILLERM-Mathis-2326057/AlFaKhrous)",
+      },
     });
     const data = await reponse.json();
     const liste = data.data.map((r) => ({
@@ -34,6 +56,7 @@ export default function Recherche() {
 
   useEffect(() => {
     charger();
+    chargerFavoris();
   }, []);
 
   if (crous === null) {
