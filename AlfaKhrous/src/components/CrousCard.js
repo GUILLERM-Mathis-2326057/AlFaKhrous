@@ -4,7 +4,6 @@ export default function CrousCard({ code, nom, image, favori, onFavori }) {
     return (
         <View style={[styles.carte, favori && styles.carteFavorite]}>
             {image && <Image source={{ uri: image }} style={styles.image} />}
-            <Text style={styles.code}>#{code}</Text>
             <Text style={styles.nom}>{nom}</Text>
 
             <Pressable style={styles.bouton} onPress={onFavori}>

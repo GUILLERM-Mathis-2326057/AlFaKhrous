@@ -1,7 +1,15 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import {
+  ActivityIndicator,
+  FlatList,
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
 import CrousCard from "../components/CrousCard";
 
 const API = "https://api.croustillant.menu/v1/restaurants";
@@ -32,7 +40,10 @@ export default function Recherche() {
 
   async function charger() {
     const reponse = await fetch(API, {
-      headers: { "User-Agent": "AlfaKhrous/1.0 (ton-email@exemple.fr)" },
+      headers: {
+        "User-Agent":
+          "AlfaKhrous/1.0 (https://github.com/GUILLERM-Mathis-2326057/AlFaKhrous)",
+      },
     });
     const data = await reponse.json();
     const liste = data.data.map((r) => ({
